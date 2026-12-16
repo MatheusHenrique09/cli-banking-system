@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block titulo %}Conta de {{ conta.titular }}{% endblock %}
+{% block conteudo %}
+<section class="saldo">
+  <p>Olá, {{ conta.titular }}</p>
+  <h1>{{ conta.saldo|brl }}</h1>
+  <p class="muted">Empréstimos pendentes: {{ conta.saldo_emprestimo|brl }} ·
+     Limite de empréstimo: {{ limite|brl }} ({{ conta.qtd_emprestimos }}/{{ max_emprestimos }} usados)</p>
+</section>
+<section class="grid">
+  <form class="card" method="post" action="{{ url_for('depositar') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Depósito</h2>
+    <label>Valor (R$)<input name="valor" inputmode="decimal" placeholder="1.500,00" required></label>
+    <button>Depositar</button>
+  </form>
+  <form class="card" method="post" action="{{ url_for('sacar') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Saque</h2>
+    <label>Valor (R$)<input name="valor" inputmode="decimal" placeholder="300,00" required></label>
+    <label>Senha<input name="senha" type="password" required maxlength="128" autocomplete="current-password"></label>
+    <button>Sacar</button>
+  </form>
+  <form class="card" method="post" action="{{ url_for('emprestimo') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Empréstimo</h2>
+    <label>Valor (R$)<input name="valor" inputmode="decimal" required></label>
+    <button>Solicitar</button>
+  </form>
+  <form class="card" method="post" action="{{ url_for('pagar_emprestimo') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Pagar empréstimo</h2>
+    <label>Valor (R$)<input name="valor" inputmode="decimal" required></label>
+    <button>Pagar</button>
+  </form>
+</section>
+<section class="card">
+  <h2>Extrato</h2>
+  {% if conta.extrato %}<ul class="extrato">{% for item in extrato %}<li>{{ item|linha_extrato }}</li>{% endfor %}</ul>
+  {% else %}<p class="muted">Nenhuma transação realizada.</p>{% endif %}
+</section>
+{% endblock %}

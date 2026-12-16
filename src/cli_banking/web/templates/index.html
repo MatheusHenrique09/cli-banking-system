@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block conteudo %}
+<section class="grid">
+  <form class="card" method="post" action="{{ url_for('cadastrar') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Criar conta</h2>
+    <label>Nome<input name="nome" required maxlength="100" autocomplete="name"></label>
+    <label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+    <label>Senha<input name="senha" type="password" required minlength="8" maxlength="128" autocomplete="new-password"><small class="muted">Mínimo de 8 caracteres, com letras e números.</small></label>
+    <label>Confirmar senha<input name="confirmar" type="password" required minlength="8" maxlength="128" autocomplete="new-password"></label>
+    <button>Cadastrar</button>
+  </form>
+  <form class="card" method="post" action="{{ url_for('login') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Entrar</h2>
+    <label>E-mail<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+    <label>Senha<input name="senha" type="password" required maxlength="128" autocomplete="current-password"></label>
+    <button>Entrar</button>
+    {% if not tem_conta %}<p class="muted">Nenhuma conta criada nesta sessão ainda — crie a sua ao lado.</p>{% endif %}
+  </form>
+</section>
+{% endblock %}

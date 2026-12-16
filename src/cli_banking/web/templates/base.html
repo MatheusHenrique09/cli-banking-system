@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block titulo %}CLI Banking{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><span class="logo">💳 CLI Banking</span>{% if session.get('email') %}<form method="post" action="{{ url_for('sair') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="linkbtn">Sair</button></form>{% endif %}</header>
+<main>
+{% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+  <p class="flash {{ categoria }}" role="{{ 'alert' if categoria == 'erro' else 'status' }}">{{ mensagem }}</p>
+{% endfor %}
+{% block conteudo %}{% endblock %}
+</main>
+<footer>Projeto de portfólio — Python, Flask e POO. Dados apenas em memória.</footer>
+</body>
+</html>

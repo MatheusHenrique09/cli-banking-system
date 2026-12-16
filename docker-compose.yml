@@ -1,0 +1,21 @@
+# Uso:  export SECRET_KEY=$(python -c "import secrets; print(secrets.token_hex(32))")
+#       docker compose up --build        ->  http://127.0.0.1:8000
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"       # só acessível da própria máquina
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?defina a SECRET_KEY (veja o comentário no topo deste arquivo)}
+      # Em produção atrás de HTTPS deixe 1. Para testar em http://localhost use 0.
+      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /dev/shm
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
