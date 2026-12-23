@@ -22,7 +22,7 @@ pytest==9.2.0
 pytest-cov==7.1.0
 python-discovery==1.9.14
 pyyaml==6.0.5
-ruff==0.17.7
+ruff==0.17.8
 sortedcontainers==2.4.0
 typing-extensions==4.16.0
 virtualenv==21.18.1
