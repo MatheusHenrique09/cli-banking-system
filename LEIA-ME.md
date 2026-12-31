@@ -1,16 +1,7 @@
-# CLI Banking — imagem + CI (push manual)
+# CLI Banking — CI sem Python 3.10 (push manual)
 
-Copie `assets/` e `.github/` para a raiz do projeto no PC e dê push.
-
-No README, logo depois dos badges (antes do aviso de projeto educacional), adicione:
-
-## 🎬 Demonstração
-
-![Sessão no terminal: depósito, saque e extrato](assets/demo-terminal.png)
+Copie `.github/` para a raiz do projeto no PC (substituindo o ci.yml) e dê push.
+A única mudança é a matriz de testes: sai o Python 3.10, ficam 3.11 a 3.14.
 
 Commit sugerido:
-docs: adiciona imagem de demonstração e workflow de CI
-
-Descrição:
-- Adiciona captura de sessão real no terminal em assets/demo-terminal.png
-- Adiciona workflow de CI (lint, tipos, testes, pacote, auditoria e Docker)
+ci: remove Python 3.10 da matriz de testes
