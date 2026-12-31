@@ -4,7 +4,7 @@ Sistema bancário em Python com **regras de negócio compartilhadas** entre uma 
 comando (CLI) e uma interface web (Flask): várias contas, depósito, saque com senha, extrato e
 empréstimos — com foco em corretude de dinheiro, segurança e testes.
 
-![Python 3.10–3.14](https://img.shields.io/badge/python-3.10%20%E2%80%93%203.14-blue)
+![Python 3.11–3.14](https://img.shields.io/badge/python-3.11%20%E2%80%93%203.14-blue)
 ![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
 ![Ruff](https://img.shields.io/badge/lint-ruff-261230)
 ![mypy strict](https://img.shields.io/badge/tipos-mypy%20strict-2a6db2)
@@ -40,7 +40,7 @@ empréstimos — com foco em corretude de dinheiro, segurança e testes.
 
 ## 🚀 Início rápido
 
-Requer **Python 3.10 ou superior**.
+Requer **Python 3.11 ou superior**.
 
 ```bash
 git clone https://github.com/MatheusHenrique09/cli-banking-system.git
@@ -238,7 +238,7 @@ mypy                             # modo strict
 | CLI | fluxos completos com `input`/`getpass` simulados, `Ctrl+C`, fim de entrada |
 | Web | CSRF, bloqueio por IP/e-mail, sessão, cabeçalhos, cookies, várias contas isoladas, logs sem segredos |
 
-O CI (GitHub Actions) roda lint, formatação, tipos, testes em **Python 3.10 a 3.14**, build do pacote
+O CI (GitHub Actions) roda lint, formatação, tipos, testes em **Python 3.11 a 3.14**, build do pacote
 com instalação limpa, auditoria de dependências e build da imagem Docker.
 
 ---
