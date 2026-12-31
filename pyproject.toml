@@ -7,13 +7,12 @@ name = "cli-banking-web"
 dynamic = ["version"]
 description = "Sistema bancário em Python: regras de negócio, CLI e interface web (Flask)."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "MatheusHenrique09" }]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -76,7 +75,7 @@ exclude_also = [
 # --------------------------------------------------------------------------- #
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -100,7 +99,7 @@ ignore = [
 "tests/*" = ["S101", "S105", "S106", "S311", "S603", "B011"]   # assert, senhas de teste, random
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 strict = true
 files = ["src"]
 plugins = []
