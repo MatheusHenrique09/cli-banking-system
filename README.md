@@ -10,6 +10,10 @@ empréstimos — com foco em corretude de dinheiro, segurança e testes.
 ![mypy strict](https://img.shields.io/badge/tipos-mypy%20strict-2a6db2)
 [![CI](https://github.com/MatheusHenrique09/cli-banking-system/actions/workflows/ci.yml/badge.svg)](https://github.com/MatheusHenrique09/cli-banking-system/actions/workflows/ci.yml)
 
+## 🎬 Demonstração
+
+![Sessão no terminal: depósito, saque e extrato](assets/demo-terminal.png)
+
 > ⚠️ **Projeto educacional.** Os dados ficam **em memória** (somem ao reiniciar). Não use para
 > dinheiro real. Veja [Limitações](#-limitações-e-próximos-passos).
 
