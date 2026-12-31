@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  qualidade:
+    name: Lint, formatação e tipos
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt && pip install --no-deps -e .
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: mypy
+
+  testes:
+    name: Testes (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          allow-prereleases: true
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: pip install -r requirements-dev.txt && pip install --no-deps -e .
+      - name: Testes com cobertura (mínimo definido em pyproject.toml)
+        run: pytest --cov --cov-report=term-missing --cov-report=xml --hypothesis-profile=ci
+      - name: Guardar relatório de cobertura
+        if: matrix.python == '3.12'
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura
+          path: coverage.xml
+
+  pacote:
+    name: Pacote (build e instalação limpa)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install build twine
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - name: Instala o wheel fora do código-fonte e roda um teste de fumaça
+        run: |
+          python -m venv /tmp/limpo
+          /tmp/limpo/bin/pip install "$(ls dist/*.whl)[prod]"
+          cd /tmp
+          printf '' | /tmp/limpo/bin/cli-banking | grep -q "Obrigado por usar"
+          SECRET_KEY=ci-secret /tmp/limpo/bin/python -c "
+          from cli_banking.web import create_app
+          c = create_app().test_client()
+          assert c.get('/saude').get_json() == {'status': 'ok'}
+          assert c.get('/static/style.css').status_code == 200
+          "
+
+  dependencias:
+    name: Auditoria de dependências
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pip-audit
+      - run: pip-audit -r requirements.txt --strict
+
+  docker:
+    name: Imagem Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t cli-banking-web .
+      - name: Sobe o contêiner e confere a saúde
+        run: |
+          docker run -d --name banco -p 8000:8000 -e SECRET_KEY=ci-secret -e COOKIE_SECURE=0 cli-banking-web
+          for i in $(seq 1 20); do
+            curl -fsS http://127.0.0.1:8000/saude && exit 0
+            sleep 1
+          done
+          docker logs banco
+          exit 1
+      - name: Sem SECRET_KEY o contêiner deve recusar subir
+        run: |
+          if docker run --rm cli-banking-web; then
+            echo "deveria ter falhado sem SECRET_KEY"; exit 1
+          fi
